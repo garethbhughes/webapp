@@ -11,14 +11,137 @@ body {
   background: #f5f5f5;
 }
 
+/* Navigation */
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: #213547;
+  color: white;
+}
+
+.nav-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.nav-links a:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-links a.active {
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Main content */
 main {
   max-width: 800px;
   margin: 0 auto;
   padding: 2rem;
 }
 
-h1 {
+/* Pages */
+.page {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.page h1 {
   margin-bottom: 1rem;
+  color: #213547;
+}
+
+.page p {
+  margin-bottom: 1rem;
+}
+
+/* Welcome page */
+.tech-list {
+  margin: 1rem 0 1rem 1.5rem;
+}
+
+.tech-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* Greeting page */
+.greeting-form {
+  display: flex;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.greeting-form input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+}
+
+.greeting-form input:focus {
+  outline: none;
+  border-color: #213547;
+}
+
+.greeting-form button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  background: #213547;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.greeting-form button:hover:not(:disabled) {
+  background: #2d4a5e;
+}
+
+.greeting-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.greeting-response {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: #e8f5e9;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.greeting-response h2 {
+  color: #2e7d32;
+}
+
+.error {
+  color: #c62828;
+  background: #ffebee;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-top: 1rem;
 }
 
 code {

@@ -1,22 +1,20 @@
-import { useEffect, useState } from 'react'
-import { checkHealth } from './services/api'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Navigation } from './components/Navigation'
+import { Welcome } from './pages/Welcome'
+import { Greeting } from './pages/Greeting'
+import './App.css'
 
 function App() {
-  const [status, setStatus] = useState<string>('checking...')
-
-  useEffect(() => {
-    checkHealth()
-      .then((data) => setStatus(data.status))
-      .catch(() => setStatus('error - is backend running?'))
-  }, [])
-
   return (
-    <main>
-      <h1>Webapp</h1>
-      <p>
-        Backend status: <code>{status}</code>
-      </p>
-    </main>
+    <BrowserRouter>
+      <Navigation />
+      <main>
+        <Routes>
+          <Route path="/" element={<Welcome />} />
+          <Route path="/greeting" element={<Greeting />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
   )
 }
 

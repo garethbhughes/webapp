@@ -1,24 +1,21 @@
 import { render, screen } from '@testing-library/react'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import App from '../App'
 
-// Mock the API module
-vi.mock('../services/api', () => ({
-  checkHealth: vi.fn(() => Promise.resolve({ status: 'ok' })),
-}))
-
 describe('App', () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
-  })
-
-  it('renders the app title', () => {
+  it('renders the navigation', () => {
     render(<App />)
     expect(screen.getByText('Webapp')).toBeInTheDocument()
   })
 
-  it('shows backend status', async () => {
+  it('renders the welcome page by default', () => {
     render(<App />)
-    expect(await screen.findByText('ok')).toBeInTheDocument()
+    expect(screen.getByText('Welcome to Webapp')).toBeInTheDocument()
+  })
+
+  it('has navigation links', () => {
+    render(<App />)
+    expect(screen.getByText('Home')).toBeInTheDocument()
+    expect(screen.getByText('Greeting')).toBeInTheDocument()
   })
 })
